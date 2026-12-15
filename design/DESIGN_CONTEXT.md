@@ -160,7 +160,7 @@ No footer desktop, a largura 1440 com padding lateral de 162px deixa 1116px de c
 
 **[NÃO VERIFICADO]** Qual dessas variantes entra nas duas rotas.
 
-Desktop: `image.png`. Mobile: `image2.png`. Arquivos na raiz do repositório.
+Desktop: `docs/design/references/image.png`. Mobile: `docs/design/references/image2.png`.
 
 **[FIGMA — PRINT]** Dev Mode do header desktop. `top`, `left`, `angle` e `opacity` são posição na prancheta, não CSS da página.
 
@@ -270,9 +270,10 @@ O gap entre o texto e a lupa não tem cota nesta captura.
 
 ## 7. Assets
 
-Ilustrações e recortes de tela entram nesta pasta, ao lado deste arquivo. Registrar o nome do frame e da página do Figma em cada imagem.
+Os arquivos usados pela aplicação ficam em `public/assets/`. As capturas citadas abaixo ficam em `docs/design/references/`.
 
 - Propósito da marca: **[NÃO VERIFICADO]**
-- Ilustrações: **[NÃO VERIFICADO]**
-- Header e footer: `image.png` e `image2.png` na raiz do repositório, header desktop e mobile.
-- Telas de referência: **[NÃO VERIFICADO]** no repositório. O exemplo 3L e a página não encontrada foram lidos em captura, sem arquivo salvo aqui.
+- Ilustrações da aplicação: `public/assets/illustrations/illustration-web.png`, `public/assets/illustrations/illustration-mobile.png` e `public/assets/illustrations/illustration-not-found.png`.
+- Logotipos da aplicação: `public/assets/brand/logo.png` e `public/assets/brand/logo-mobile.png`.
+- Header e footer: `docs/design/references/image.png` e `docs/design/references/image2.png`, header desktop e mobile.
+- Capturas preservadas, fora da aplicação: `docs/design/references/banner-web.png`, `docs/design/references/banner-mobile.png`, `docs/design/references/icon-logo.png` e `docs/design/references/not-found-capture.png`.

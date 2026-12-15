@@ -3,7 +3,7 @@
 import { Inset } from "@/components/global-styles"
 import type { Atendimento } from "@/lib/atendimento"
 import { color, solidControl } from "@/lib/tokens"
-import notFoundIllustration from "@/ilustracao-nao-encontrado.png"
+import notFoundIllustration from "@/public/assets/illustrations/illustration-not-found.png"
 import Image from "next/image"
 import Link from "next/link"
 import styled from "styled-components"
