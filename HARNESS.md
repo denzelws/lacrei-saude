@@ -71,6 +71,7 @@ Pede aprovação humana quando a mudança:
 16. **Página não encontrada.** A frase visível é “Não encontramos o que você procura.”, em 16px e cor de texto. A ilustração das três pessoas fica abaixo, sem o texto embutido na imagem. O botão continua “Página inicial”, no controle sólido já usado. O id desconhecido não usa essa tela.
 17. **Git local e auditoria.** Pedido em 2026-12-15. Repositório local em `main`, Conventional Commits, sem remoto até aprovação. Perfis do Chrome criados pelo Lighthouse na raiz foram classificados como gerados e removidos. Os JSON da medição ficam em `docs/evidence/lighthouse/`.
 18. **Sincronização documental.** Pedida em 2026-12-15. O brief passou a v0.7 e registra as decisões 1 a 4 e 16. Não muda comportamento, modelo nem rotas. O placeholder e o texto de apoio da Home continuam tarefa separada.
+19. **Comunicação da Home.** Pedida em 2026-12-15, aplicada depois da decisão 18. O placeholder desktop é “O que você procura? Ex.: escuta ou orientação”. O mobile é “Ex.: escuta ou orientação”. O apoio apresenta as modalidades de atendimento. A busca, os três registros e o modelo não mudam.
 
 ## Auditoria integral
 
@@ -136,4 +137,3 @@ Ao fechar uma etapa, listar: criados, modificados, fora do escopo, removidos ou 
 - Repetir o Lighthouse na URL pública. O baseline local está na seção Qualidade.
 - Passe manual do leitor de tela, checklist na seção Qualidade. Resultado: pendente.
 - Link público da Vercel e remoto Git. Publicação só depois de aprovação.
-- Placeholder e texto de apoio da Home, para alinhar a frase às modalidades. Tarefa separada; o diff já apresentado ainda não foi aplicado.

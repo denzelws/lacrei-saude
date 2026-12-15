@@ -133,7 +133,7 @@ Bônus incluído nesta entrega, e opcional na tabela de aceite:
   - A busca é substring, sem distinção de maiúsculas e sem acento, em `title` e `summary`. Consulta vazia não lista tudo.
   - Há três registros fictícios: Escuta inicial, Acompanhamento e Orientação.
   - Busca em branco, nenhum resultado e erro de busca usam a redação dos componentes. Id desconhecido permanece em `/atendimento/[id]`. URL que não casa com rota usa a página não encontrada.
-  - O placeholder e o texto de apoio da Home ainda serão alinhados às modalidades. Essa redação é tarefa separada e não altera este contrato.
+  - O placeholder e o texto de apoio da Home nomeiam modalidades de atendimento. Essa redação não altera o contrato da busca.
 
 ### Explicit non-functional requirements
 

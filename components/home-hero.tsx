@@ -24,8 +24,8 @@ import {
 } from "react"
 import styled from "styled-components"
 
-const placeholderMobile = "Ex.: Médica trans ou médico gay"
-const placeholderDesktop = "O que deseja encontrar? Ex.: Médica trans ou médico gay, em Santo Amaro"
+const placeholderMobile = "Ex.: escuta ou orientação"
+const placeholderDesktop = "O que você procura? Ex.: escuta ou orientação"
 
 const Hero = styled.section`
   display: flex;
@@ -63,22 +63,11 @@ const Support = styled.p`
   line-height: 1.5;
   letter-spacing: 0;
 
-  strong {
-    font-weight: 700;
-  }
-
   @media (min-width: 1024px) {
     font-size: 24px;
   }
 `
 
-const Break = styled.br`
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: inline;
-  }
-`
 
 const WebIllustration = styled.div`
   display: none;
@@ -510,10 +499,7 @@ export function HomeHero() {
             na Lacrei Saúde!
           </Title>
           <Support>
-            Conectamos pessoas <strong>LGBTQIAPN+</strong> <Break />
-            com profissionais de saúde qualificados, <Break />
-            proporcionando experiências de <Break />
-            cuidado seguras e inclusivas.
+            Conheça as modalidades de atendimento disponíveis e encontre informações sobre cada uma.
           </Support>
         </Intro>
         <WebIllustration>

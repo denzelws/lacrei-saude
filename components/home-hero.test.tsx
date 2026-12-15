@@ -3,8 +3,8 @@ import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-const placeholderMobile = "Ex.: Médica trans ou médico gay"
-const placeholderDesktop = "O que deseja encontrar? Ex.: Médica trans ou médico gay, em Santo Amaro"
+const placeholderMobile = "Ex.: escuta ou orientação"
+const placeholderDesktop = "O que você procura? Ex.: escuta ou orientação"
 
 function mockViewport(desktop: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -24,6 +24,11 @@ async function renderSearch(desktop: boolean) {
   await waitFor(() =>
     expect(field).toHaveAttribute("placeholder", desktop ? placeholderDesktop : placeholderMobile),
   )
+  expect(
+    screen.getByText(
+      "Conheça as modalidades de atendimento disponíveis e encontre informações sobre cada uma.",
+    ),
+  ).toBeInTheDocument()
   return { user, field }
 }
 
