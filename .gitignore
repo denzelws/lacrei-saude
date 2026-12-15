@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+coverage
+.vercel
+*.tsbuildinfo
+npm-debug.log*
+
+# Perfis locais do Chrome gerados pelo Lighthouse na raiz
+C:\\Users\\
