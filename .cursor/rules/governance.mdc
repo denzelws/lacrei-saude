@@ -9,6 +9,7 @@ alwaysApply: true
 - Ações: Pesquisar, abrir o item, Voltar ao início. A seta do footer só rola ao topo.
 - `Atendimento` tem só `id`, `title` e `summary`. Sem dado pessoal e sem campo novo.
 - Estratégia A: sem `app/api`. `worker.start()` só com `NODE_ENV === "development"`.
+- Contrato da busca: `HARNESS.md`. Escopo de produto: `docs/PROJECT_BRIEF.md` v0.7. Em conflito sobre MSW, `q` e estados, vale o harness.
 - Não editar `CHALLENGE.md`, `docs/PROJECT_BRIEF.md`, `design/DESIGN_CONTEXT.md` nem a nota de pesquisa, salvo pedido explícito.
 - Não copiar a senha do Figma. Não editar o arquivo Figma.
 - Código em inglês. Texto visível em português.

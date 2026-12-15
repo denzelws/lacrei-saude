@@ -1,8 +1,8 @@
 # Project Brief
 
 **Project:** Desafio técnico de Front-end — Lacrei Saúde
-**Version:** 0.6
-**Status:** Draft — Discovery em curso
+**Version:** 0.7
+**Status:** Escopo de produto fechado. O contrato técnico está no `HARNESS.md`.
 **Last updated:** 2026-12-15
 **Fontes:** `CHALLENGE.md`; decisões de revisão em 2026-12-14; capturas de tela do Figma na mesma data
 
@@ -20,6 +20,8 @@
 - **[NÃO VERIFICADO]:** depende de inspeção estruturada ou de outra evidência. Não foi lido na captura.
 
 Sugestão, exemplo e bônus do enunciado permanecem **CONFIRMED** como sugestão. Não viram requisito obrigatório.
+
+**Fontes de verdade.** Este brief é a referência do escopo. `HARNESS.md` prevalece no contrato técnico e nas decisões 1–17. `design/DESIGN_CONTEXT.md` é a leitura visual do guia. Não existe `docs/design/DESIGN_CONTEXT.md`. `CHALLENGE.md` é o enunciado. Se o brief e o harness divergirem sobre MSW, o parâmetro `q`, a busca ou os estados da Home e do id desconhecido, vale o harness. Esta versão registra esse contrato e não o reabre.
 
 ## Decisões desta revisão
 
@@ -103,7 +105,7 @@ Obrigatórios pela lista “O que esperamos de você” e pela tabela de aceite:
 
 Bônus incluído nesta entrega, e opcional na tabela de aceite:
 
-- **[USUÁRIO]** Mock de API simulada com MSW. JSON local não foi escolhido. (linhas 38, 106–107, 125)
+- **[USUÁRIO]** Mock de API simulada com MSW no development e no Vitest. Um arquivo JSON separado não foi escolhido. Em produção, o mesmo módulo compartilhado responde, sem Route Handler. (linhas 38, 106–107, 125; `HARNESS.md`, decisão 1)
 
 ### Definition of success
 
@@ -125,6 +127,13 @@ Bônus incluído nesta entrega, e opcional na tabela de aceite:
 - **[USUÁRIO]** São três ações distintas. Pelo menos uma navega entre as páginas. Um link pode contar como um desses controles.
 - **[USUÁRIO]** As três ações são Pesquisar na Home, abrir `/atendimento/[id]` e voltar do detalhe para `/`. A seta do footer é interação à parte e rola até o topo. (decisão 18)
 - **[USUÁRIO]** Haverá mock com MSW. (linhas 106–107, 125)
+- **[DECISION]** Contrato da busca, fechado no `HARNESS.md`, decisões 1 a 4 e 16. Não está em aberto.
+  - Em `next dev` e no Vitest, Pesquisar chama `GET /api/atendimentos?q=`. Fora de development, e no servidor, a leitura é `searchAtendimentos` em `lib/atendimento.ts`. Não há `app/api` nem Route Handler.
+  - A lista é um array JSON. Cada item tem somente `id`, `title` e `summary`.
+  - A busca é substring, sem distinção de maiúsculas e sem acento, em `title` e `summary`. Consulta vazia não lista tudo.
+  - Há três registros fictícios: Escuta inicial, Acompanhamento e Orientação.
+  - Busca em branco, nenhum resultado e erro de busca usam a redação dos componentes. Id desconhecido permanece em `/atendimento/[id]`. URL que não casa com rota usa a página não encontrada.
+  - O placeholder e o texto de apoio da Home ainda serão alinhados às modalidades. Essa redação é tarefa separada e não altera este contrato.
 
 ### Explicit non-functional requirements
 
@@ -227,7 +236,8 @@ Outros atributos citados sem critério operacional:
 
 - **[CONFIRMED]** O enunciado não referencia aplicação inicial, API real, contrato de dados nem assets versionados. (linhas 34–38, 146–147)
 - **[DECISION]** Este workspace é o repositório da entrega.
-- **[CONFIRMED · observação local em 2026-12-14]** Os arquivos presentes ao preencher este brief eram `CHALLENGE.md` e `docs/PROJECT_BRIEF.md`. Não há código de aplicação, `package.json`, README da aplicação nem assets de marca no repositório.
+- **[CONFIRMED · observação local em 2026-12-14]** Os arquivos presentes ao preencher este brief eram `CHALLENGE.md` e `docs/PROJECT_BRIEF.md`. Não havia, naquela data, código de aplicação, `package.json`, README da aplicação nem assets de marca no repositório.
+- **[DECISION]** Essa observação não descreve o workspace atual. O contexto visual está em `design/DESIGN_CONTEXT.md`.
 
 ### Available resources
 
@@ -237,7 +247,7 @@ Outros atributos citados sem critério operacional:
 - **[FIGMA — PRINT]** Na sessão do navegador, o mesmo file key abre com o título **Guia de Estilo - Marsha P. Johnson**.
 - **[NÃO VERIFICADO]** Tokens, medidas, tipografia e componentes do arquivo. O MCP recusou `get_metadata` nesse file key. Não repetir a chamada até o acesso ser concedido à conta convidada.
 - **[CONFIRMED]** Destinatário e formato de entrega estão na seção “Como entregar”. (linhas 138–148)
-- **[OPEN]** O enunciado não inclui logo, tokens exportados, texto oficial de missão nem imagens. A marca Lacrei Saúde aparece na capa vista no Figma; os arquivos não estão no repositório.
+- **[OPEN]** O enunciado não inclui logo, tokens exportados, texto oficial de missão nem imagens. A marca Lacrei Saúde aparece na capa vista no Figma. Os arquivos usados pela aplicação estão em `public/assets/`. As capturas de referência estão em `docs/design/references/`.
 
 ## Evidências visuais do Figma
 
@@ -307,9 +317,9 @@ Hipóteses ainda não confirmadas. Nenhuma é requisito.
 
 ## 7. Open questions
 
-Produto e conteúdo, dependentes do Figma:
+Produto e conteúdo. A pergunta 1 foi fechada nesta versão. As perguntas 2 a 9 continuam abertas e não alteram o contrato da busca.
 
-1. **[USUÁRIO]** As três ações estão fechadas na decisão 18. As rotas estão na decisão 11. **[OPEN]** Falta fechar o contrato do MSW e os estados vazio e inexistente.
+1. **[DECISION]** Fechada na v0.7. As três ações permanecem a decisão 18. As rotas permanecem a decisão 11. O contrato do MSW, o parâmetro `q`, a busca e os estados em branco, sem resultado, de erro, de id desconhecido e de URL desconhecida estão na seção 3 e no `HARNESS.md`, decisões 1 a 4 e 16. Não reabrir.
 
 Medição:
 
@@ -364,3 +374,4 @@ O mock de API está no escopo desta entrega como bônus. Não está fora de esco
 | 0.4 | 2026-12-14 | Rodada aprovada: três ações, MSW local, Vitest, Vercel, README em português. Telas em análise: Home e busca para detalhes ou atendimento. |
 | 0.5 | 2026-12-14 | Rotas fechadas: Home em `/` e detalhe em `/atendimento/[id]`. Contexto visual ausente entra por arquivos no projeto. |
 | 0.6 | 2026-12-15 | Três ações concretas registradas. A seta do footer permanece interação independente. Sem mudança de escopo. |
+| 0.7 | 2026-12-15 | O contrato da busca deixa de estar em aberto e passa a constar do escopo, com as decisões 1 a 4 e 16 do `HARNESS.md`. O contexto visual fica em `design/DESIGN_CONTEXT.md`. Sem mudança de comportamento. |

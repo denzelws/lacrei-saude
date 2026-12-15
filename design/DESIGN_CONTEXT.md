@@ -261,12 +261,12 @@ O gap entre o texto e a lupa não tem cota nesta captura.
 
 ## 6. Prototype Scope
 
-- **Tela 1 — Home (`/`).** **[USUÁRIO]** Acolhimento e busca. Os resultados da busca aparecem nesta mesma tela. A ação concreta dos controles ainda está na pergunta aberta da Discovery.
+- **Tela 1 — Home (`/`).** **[USUÁRIO]** Acolhimento e busca. Os resultados da busca aparecem nesta mesma tela. As três ações estão fechadas na decisão 18 do brief e nas decisões do `HARNESS.md`.
 - **Tela 2 — Atendimento (`/atendimento/[id]`).** **[USUÁRIO]** Detalhe do item escolhido na busca. “Detalhes” e “atendimento” são esta mesma tela.
 - **Elementos compartilhados.** **[USUÁRIO]** Header e Footer.
 - **Fora destas duas rotas.** **[USUÁRIO]** Não há terceira página. A variante 3 da search bar e o bloco de e-mails ficam de fora.
-- **[FIGMA — PRINT]** O exemplo “Página não encontrada”, com o botão **Página inicial**, é referência para um `id` inexistente. Não é a segunda rota.
-- **[NÃO VERIFICADO]** As três ações, o contrato do retorno da busca e o texto das mensagens de busca vazia e de `id` inexistente.
+- **[FIGMA — PRINT]** O exemplo “Página não encontrada”, com o botão **Página inicial**, foi lido como captura. A decisão 16 do `HARNESS.md` usa essa composição na URL desconhecida. O id inexistente permanece em `/atendimento/[id]` e não usa essa tela.
+- **[DECISION]** As três ações, o contrato da busca e as mensagens de busca vazia e de id inexistente estão fechados no `HARNESS.md`, decisões 1 a 4 e 16, e no brief v0.7. Esta seção não os redefine.
 
 ## 7. Assets
 

@@ -13,6 +13,8 @@ Consultar, sem editar, salvo pedido explícito de sincronização documental:
 
 A senha do Figma não fica neste repositório. Não copiá-la para outros arquivos. Não editar o arquivo Figma. Não repetir o MCP no file key `P4fEHULnr9okeGIT7p3P0G`.
 
+Em conflito sobre MSW, o parâmetro `q`, a busca ou os estados da Home e do id desconhecido, vale `HARNESS.md`. O brief v0.7 registra esse contrato. Não existe `docs/design/DESIGN_CONTEXT.md`.
+
 ## Produto
 
 - Rotas de produto: `/` e `/atendimento/[id]`. URL desconhecida é `app/not-found.tsx`, não uma terceira rota.

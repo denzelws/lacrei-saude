@@ -1,7 +1,7 @@
 # Pesquisa: MSW na demo da Vercel, sem backend próprio
 
 **Data:** 2026-12-15
-**Tipo:** nota de pesquisa. Não é decisão de projeto, ADR nem glossário.
+**Tipo:** nota de pesquisa. Não é decisão de projeto, ADR nem glossário. A escolha entre as estratégias foi fechada depois: vale a estratégia A, decisão 1 do `HARNESS.md`, registrada no brief v0.7. O contrato da busca está nas decisões 1 a 4 e 16. Esta nota não os redefine.
 **Pergunta:** a arquitetura Next.js proposta para o desafio de front-end da Lacrei Saúde se sustenta nas fontes primárias, em especial no que o MSW faz numa demo publicada na Vercel quando a aplicação não tem backend próprio.
 
 As restrições já registradas em `docs/PROJECT_BRIEF.md` e `CHALLENGE.md` entram só como limite da comparação. Esta nota não as reabre.
@@ -234,14 +234,16 @@ Diante disso, a leitura desta pesquisa é:
 - Na demo, deixar de chamar `worker.start()` combina com o guia de browser e com o mantenedor. O arquivo em `public/` pode existir; ele não intercepta sozinho. Um `fetch` do cliente para um caminho sem Route Handler, no `next start` de 16.5.2, respondeu 404 HTML.
 - **A** e **C** mantêm o MSW fora da demo, que é o padrão escrito no guia de browser. **A** não cria endpoint e por isso cabe com mais folga em “não há backend real”. **C** é o caminho em que o cliente publica o mesmo `fetch` que o desenvolvimento, e é o caminho que o Next.js e a Vercel documentam para responder esse `fetch`. **B** é possível e é a exceção que o guia Vite descreve para uma demo; é também o único dos três em que a demo publicada passa pelo service worker, como a frase “consulta o MSW” da decisão 18 sugere para a ação Pesquisar.
 
-A escolha entre A, B e C fica aberta.
+A escolha entre A, B e C ficava aberta nesta pesquisa. A escolha fechada depois é a estratégia A, decisão 1 do `HARNESS.md`.
 
-## Pontos que ainda exigem decisão humana
+## Pontos em aberto nesta pesquisa
+
+As respostas foram fechadas depois, no `HARNESS.md`: decisão 1 para a estratégia A, decisão 11 para não usar `:nth-child`, decisão 12 para `msw` em `devDependencies` e decisão 13 para o MSW 3.0.11. O Node do projeto é 26.x. A lista abaixo registra as perguntas da pesquisa, não o estado vigente.
 
 1. A ação Pesquisar na demo pública precisa passar por um handler do MSW, ou o mesmo dado vindo do módulo compartilhado cumpre a ação quando o MSW fica no desenvolvimento e no Vitest.
 2. Um Route Handler no próprio app, devolvendo fixture, conta como o “backend real” que a decisão 13 afasta.
 3. A demo deve chamar `worker.start()`, usando a exceção de demo do guia Vite, ou deve seguir o exemplo de browser que retorna cedo fora de `development`.
 4. Qual major de Node fixar no projeto e na Vercel. O `engines` do MSW 3.0.11 pede `>=22.12.0`. A Vercel documenta 26.x como padrão e também 24.x e 22.x, sem garantir o patch da major 22.
-5. O contrato da resposta da busca, o estado vazio e o id inexistente. O brief ainda os marca em aberto. Esta nota não os define. O id desconhecido permanece na rota `/atendimento/[id]`, como a restrição já registrada; o que a página mostra nesse caso não foi pesquisado aqui.
+5. O contrato da resposta da busca, o estado vazio e o id inexistente. Na hora desta nota, o brief 0.6 ainda os marcava em aberto. O contrato vigente está no `HARNESS.md`, decisões 1 a 4 e 16, e no brief v0.7. Esta nota não os define. O id desconhecido permanece na rota `/atendimento/[id]`.
 6. Se a UI usar `:first-child`, `:nth-child()` ou seletores irmãos dentro de Server Components na linha 6.7. Nesse caso a documentação do styled-components pede `configureServerStyles` no root layout, além do registry já decidido. Sem esses seletores, o registry do Next.js cobre o SSR dos Client Components.
 7. Se `msw` fica em `devDependencies`, como no quick start, caso a demo ou o build de produção precisem do pacote no bundle do cliente. O comportamento do install da Vercel quanto a `devDependencies` não foi verificado nesta nota.

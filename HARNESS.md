@@ -1,6 +1,6 @@
 # HARNESS.md
 
-Governança da implementação. Este arquivo não substitui `CHALLENGE.md` nem `docs/PROJECT_BRIEF.md`.
+Governança da implementação. `CHALLENGE.md` é o enunciado. `docs/PROJECT_BRIEF.md` v0.7 é o escopo de produto. Este arquivo prevalece no contrato técnico e nas decisões 1–17. A decisão 18 só registra esta sincronização. `design/DESIGN_CONTEXT.md` é a leitura visual. Não existe `docs/design/DESIGN_CONTEXT.md`.
 
 **Atualizado:** 2026-12-15
 
@@ -54,7 +54,7 @@ Pede aprovação humana quando a mudança:
 ## Decisões registradas
 
 1. **Estratégia A.** Pedida na ordem de implementação de 2026-12-15. O clique Pesquisar em `next dev` aguarda `worker.start()` e busca `/api/atendimentos?q=`. Vitest usa os mesmos handlers via `setupServer`. Fora de development, e no servidor, a leitura é `searchAtendimentos` em `lib/atendimento.ts`. Não há `app/api`.
-2. **Contrato provisório.** Lista é um array JSON. Item é o objeto. O parâmetro é `q`. Busca por substring, sem distinção de maiúsculas e sem acento, em `title` e `summary`. Consulta vazia não lista tudo.
+2. **Contrato da busca, fechado.** Lista é um array JSON. Item é o objeto. O parâmetro é `q`. Busca por substring, sem distinção de maiúsculas e sem acento, em `title` e `summary`. Consulta vazia não lista tudo. O brief v0.7 registra este contrato.
 3. **Três registros fictícios.** Os textos de Escuta inicial, Acompanhamento e Orientação vêm do protótipo aprovado. Só `id`, `title` e `summary`.
 4. **Textos provisórios.** Busca em branco, nenhum resultado, erro de busca e id desconhecido usam a redação dos componentes. A frase da URL desconhecida passou a ser a da decisão 16. Não são copy fechada no brief.
 5. **Links externos.** Ajuda, Lacrei Saúde, Pessoas Usuárias, Política de Privacidade e Termos de Uso apontam para `https://lacreisaude.com.br` até existirem URLs lidas. Abrem em nova aba.
@@ -66,10 +66,11 @@ Pede aprovação humana quando a mudança:
 11. **`:nth-child`.** Não usado. `configureServerStyles` não entra.
 12. **`msw` em devDependencies.** O bundle de produção não deve chamar `worker.start()`. O script `public/mockServiceWorker.js` pode ser servido; sem registro ele não intercepta.
 13. **MSW 3.0.11.** Os tipos publicados nomeiam a opção `onUnhandledFrame`. O worker de development usa `bypass`. O Vitest usa `error`, para um pedido sem handler falhar o teste.
-14. **Campo de busca, Desktop 1, Default, Expanded off, Label off.** Lido em 2026-12-15. A fileira tem 64px de altura, raio 32px, padding 8px e gap 8px, e estica na largura do conteúdo. A barra interna tem 48px, raio 8px, padding 12px 16px, fundo `#FFFFFF`, borda 1px `#131313` (`border-default`) e sombra `0 1px 8px #0000000D`. O botão é sólido, só texto, padding 12px 32px. `top`, `left` e a largura 736px ficam na prancheta. A lista de sugestão tem até três itens de 48px, padding 10px e gap 8px. O item ativo usa `#80CAB1` (`background-success-pressed`). Escolher um item abre `/atendimento/[id]`. Pesquisar continua na própria Home. O bloco verde de 736×64 não pinta a fileira: a barra nomeada é branca.
+14. **Campo de busca, Desktop 1, Default, Expanded off, Label off.** Lido em 2026-12-15. A fileira tem 64px de altura, raio 32px, padding 8px e gap 8px, e estica na largura do conteúdo. A barra interna tem 48px, raio 8px, padding 12px 16px, fundo `#FFFFFF`, borda 1px `#131313` (`border-default`) e sombra `0 1px 8px #0000000D`. O botão é sólido, só texto, padding 12px 32px. A borda desktop de 1px `#131313` descrita aqui foi substituída pela decisão 15. `top`, `left` e a largura 736px ficam na prancheta. A lista de sugestão tem até três itens de 48px, padding 10px e gap 8px. O item ativo usa `#80CAB1` (`background-success-pressed`). Escolher um item abre `/atendimento/[id]`. Pesquisar continua na própria Home. O bloco verde de 736×64 não pinta a fileira: a barra nomeada é branca.
 15. **Interação da busca nos dois breakpoints.** Pedida em 2026-12-15. Foco ou digitação abre as sugestões. A partir de 1024px a lista fica abaixo do campo. Abaixo disso a lista é overlay fixo, alinhado ao campo. Enter e o botão submetem pelos handlers já existentes. No mobile, o toque no ícone com o campo sem foco abre o teclado e a lista; o toque com o campo em foco submete. O botão Pesquisar fica dentro do campo, à direita: texto no desktop e ícone no mobile. Entra na tabulação e mantém o foco visível. No desktop, a borda do campo interno é 2px sólida `#018762` (`accent`), no lugar da borda 1px `#131313`. No mobile a borda permanece 1px `#018762`. As demais medidas, cores e o layout da decisão 14 permanecem.
 16. **Página não encontrada.** A frase visível é “Não encontramos o que você procura.”, em 16px e cor de texto. A ilustração das três pessoas fica abaixo, sem o texto embutido na imagem. O botão continua “Página inicial”, no controle sólido já usado. O id desconhecido não usa essa tela.
 17. **Git local e auditoria.** Pedido em 2026-12-15. Repositório local em `main`, Conventional Commits, sem remoto até aprovação. Perfis do Chrome criados pelo Lighthouse na raiz foram classificados como gerados e removidos. Os JSON da medição ficam em `docs/evidence/lighthouse/`.
+18. **Sincronização documental.** Pedida em 2026-12-15. O brief passou a v0.7 e registra as decisões 1 a 4 e 16. Não muda comportamento, modelo nem rotas. O placeholder e o texto de apoio da Home continuam tarefa separada.
 
 ## Auditoria integral
 
@@ -135,4 +136,4 @@ Ao fechar uma etapa, listar: criados, modificados, fora do escopo, removidos ou 
 - Repetir o Lighthouse na URL pública. O baseline local está na seção Qualidade.
 - Passe manual do leitor de tela, checklist na seção Qualidade. Resultado: pendente.
 - Link público da Vercel e remoto Git. Publicação só depois de aprovação.
-- Sincronização do brief e do `DESIGN_CONTEXT.md` com decisões já confirmadas na conversa. Não feita nesta etapa.
+- Placeholder e texto de apoio da Home, para alinhar a frase às modalidades. Tarefa separada; o diff já apresentado ainda não foi aplicado.
