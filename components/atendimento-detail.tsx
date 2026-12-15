@@ -2,20 +2,66 @@
 
 import { Inset } from "@/components/global-styles"
 import type { Atendimento } from "@/lib/atendimento"
+import { getDetailContent } from "@/lib/atendimento-detail-content"
 import { color, solidControl } from "@/lib/tokens"
 import notFoundIllustration from "@/public/assets/illustrations/illustration-not-found.png"
 import Image from "next/image"
 import Link from "next/link"
 import styled from "styled-components"
 
+const Kicker = styled.p`
+  color: ${color.accent};
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+`
+
 const Title = styled.h1`
-  font-size: 48px;
+  margin-top: 8px;
+  color: ${color.accent};
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
+
+  @media (min-width: 1024px) {
+    font-size: 48px;
+  }
 `
 
 const Summary = styled.p`
   max-width: 720px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+`
+
+const Introduction = styled.p`
+  max-width: 720px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+`
+
+const Section = styled.section`
+  max-width: 720px;
+  margin-top: 32px;
+
+  @media (max-width: 1023px) {
+    margin-top: 24px;
+  }
+`
+
+const SectionTitle = styled.h2`
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  @media (min-width: 1024px) {
+    font-size: 32px;
+  }
+`
+
+const SectionCopy = styled.p`
   margin-top: 16px;
   font-size: 16px;
   line-height: 1.5;
@@ -31,11 +77,27 @@ const Back = styled(Link)`
 `
 
 export function AtendimentoDetail({ atendimento }: { atendimento: Atendimento }) {
+  const detail = getDetailContent(atendimento.id)
+
   return (
     <Inset>
       <article>
+        <Kicker>Modalidade de atendimento</Kicker>
         <Title>{atendimento.title}</Title>
         <Summary>{atendimento.summary}</Summary>
+        {detail ? (
+          <>
+            <Introduction>{detail.introduction}</Introduction>
+            {detail.sections.map((section) => (
+              <Section key={section.heading}>
+                <SectionTitle>{section.heading}</SectionTitle>
+                {section.paragraphs.map((paragraph) => (
+                  <SectionCopy key={paragraph}>{paragraph}</SectionCopy>
+                ))}
+              </Section>
+            ))}
+          </>
+        ) : null}
         <Back href="/">Voltar ao início</Back>
       </article>
     </Inset>

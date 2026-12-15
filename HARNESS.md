@@ -72,6 +72,7 @@ Pede aprovação humana quando a mudança:
 17. **Git local e auditoria.** Pedido em 2026-12-15. Repositório local em `main`, Conventional Commits, sem remoto até aprovação. Perfis do Chrome criados pelo Lighthouse na raiz foram classificados como gerados e removidos. Os JSON da medição ficam em `docs/evidence/lighthouse/`.
 18. **Sincronização documental.** Pedida em 2026-12-15. O brief passou a v0.7 e registra as decisões 1 a 4 e 16. Não muda comportamento, modelo nem rotas. O placeholder e o texto de apoio da Home continuam tarefa separada.
 19. **Comunicação da Home.** Pedida em 2026-12-15, aplicada depois da decisão 18. O placeholder desktop é “O que você procura? Ex.: escuta ou orientação”. O mobile é “Ex.: escuta ou orientação”. O apoio apresenta as modalidades de atendimento. A busca, os três registros e o modelo não mudam.
+20. **Conteúdo do detalhe.** Pedido em 2026-12-15. O contrato da listagem permanece `id`, `title` e `summary`. O texto longo fica em `lib/atendimento-detail-content.ts`, separado por id, e não entra na busca nem nos handlers. As três páginas compartilham a mesma composição. O texto é demonstrativo: não afirma procedimento, profissional, prazo, preço, elegibilidade nem resultado.
 
 ## Auditoria integral
 
@@ -105,9 +106,10 @@ Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repet
 
 Pendente. Ferramenta: NVDA ou VoiceOver. O Lighthouse e os testes automatizados não fecham este item.
 
-1. Home: título, campo de busca, botão Pesquisar e uma sugestão.
-2. Abrir um resultado e ouvir título, resumo e Voltar ao início.
-3. Endereço de atendimento inexistente: a mensagem e Voltar ao início.
+1. Home: título, texto de apoio, campo de busca, botão Pesquisar e uma sugestão.
+2. Abrir um resultado e ouvir título, resumo e o link do item.
+3. Detalhe de uma modalidade: identificação, título, uma seção própria e Voltar ao início.
+4. Endereço de atendimento inexistente: a mensagem e Voltar ao início.
 
 Resultado: pendente, até uma pessoa executar a lista.
 
