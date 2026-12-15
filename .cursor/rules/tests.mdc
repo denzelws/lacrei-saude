@@ -1,0 +1,20 @@
+---
+description: Testes com Vitest e Testing Library
+globs: "**/*.{test,spec}.{ts,tsx}"
+alwaysApply: false
+---
+
+# Testes
+
+- Vitest e Testing Library. Nome do teste em inglês. Texto assertado em português quando for copy da interface.
+- Consultar por papel acessível. Usar `data-testid` só quando não houver papel.
+- Busca em teste passa pelos handlers de `mocks/handlers.ts`, não por um mock paralelo do array.
+- Não apagar asserção para deixar o teste verde. Corrigir o comportamento.
+
+```tsx
+// ❌ BAD
+vi.spyOn(global, "fetch").mockResolvedValue({ ok: true, json: async () => [] } as Response)
+
+// ✅ GOOD — o setup sobe o setupServer com os handlers do repositório
+const response = await fetch("http://localhost:3000/api/atendimentos?q=cuidado")
+```

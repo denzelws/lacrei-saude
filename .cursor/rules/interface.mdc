@@ -1,0 +1,22 @@
+---
+description: Tokens visuais e limites de interface
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# Interface
+
+Usar cor, tipo e espaço já lidos em `design/DESIGN_CONTEXT.md` ou medidos no protótipo aprovado `design/prototype.html`.
+
+```tsx
+// ❌ BAD — hex novo para um papel que o guia não leu
+color: #123456;
+
+// ✅ GOOD — token lido
+color: ${color.accent};
+```
+
+- Não criar rota, campo de `Atendimento` ou ação que substitua as três já fechadas.
+- Botão sólido: fundo `#018762`, hover `#007756`, pressed `#014C37`.
+- Foco de teclado: anel 2px `#28588A`. Sombra `0 5px 10px #0000004D` só no botão sólido.
+- O item de resultado é um único link. O título sublinha; o resumo não.

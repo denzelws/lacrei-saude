@@ -1,0 +1,15 @@
+---
+description: Limites de produto, dados e arquitetura da Lacrei Saúde
+alwaysApply: true
+---
+
+# Governança
+
+- Rotas de produto: `/` e `/atendimento/[id]`. Id desconhecido não chama `notFound()`.
+- Ações: Pesquisar, abrir o item, Voltar ao início. A seta do footer só rola ao topo.
+- `Atendimento` tem só `id`, `title` e `summary`. Sem dado pessoal e sem campo novo.
+- Estratégia A: sem `app/api`. `worker.start()` só com `NODE_ENV === "development"`.
+- Não editar `CHALLENGE.md`, `docs/PROJECT_BRIEF.md`, `design/DESIGN_CONTEXT.md` nem a nota de pesquisa, salvo pedido explícito.
+- Não copiar a senha do Figma. Não editar o arquivo Figma.
+- Código em inglês. Texto visível em português.
+- Falha de typecheck, lint, teste ou build não se resolve enfraquecendo o gate.
