@@ -40,9 +40,10 @@ Os testes cobrem o header, o footer, a busca, o detalhe, o id desconhecido e a p
 
 ## Deploy
 
-O destino previsto é a Vercel, com Node 26.x (`engines` no `package.json`).
+Publicado na Vercel, com Node 26.x (`engines` no `package.json`).
 
-O link público ainda não existe. Ele entra neste README quando o deploy for publicado.
+- Aplicação: https://lacrei-saude-dusky-phi.vercel.app
+- Repositório: https://github.com/denzelws/lacrei-saude
 
 ## Rollback
 

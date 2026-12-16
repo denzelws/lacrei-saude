@@ -37,7 +37,7 @@ Teste automatizado não substitui o fluxo no browser: busca, abertura do item, v
 | Três componentes testados | Header, footer, busca | `npm run test` |
 | Sem backend e sem dado pessoal | Ausência de `app/api` | Revisão do diff |
 
-O Lighthouse local desta data está na seção Qualidade. O passe com leitor de tela e o deploy público continuam pendentes. Não marcá-los como feitos aqui. Nota automática não substitui o passe manual.
+O Lighthouse local desta data está na seção Qualidade. O deploy público responde em `https://lacrei-saude-dusky-phi.vercel.app`. O Lighthouse dessa URL e o passe com leitor de tela continuam pendentes. Nota automática não substitui o passe manual.
 
 ## Autonomia
 
@@ -105,7 +105,7 @@ Baseline do Lighthouse em 2026-12-15, build de produção em `http://127.0.0.1:3
 
 A rodada anterior permanece em `docs/evidence/lighthouse/`. A matriz acima está em `docs/evidence/lighthouse/complete/`.
 
-Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repetir a medição depois de mudança relevante e registrar regressão. Não declarar o deploy medido enquanto a URL pública não existir.
+Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repetir a medição depois de mudança relevante e registrar regressão. A URL pública existe; a medição do Lighthouse nela ainda não foi feita.
 
 ### Leitor de tela
 
@@ -132,7 +132,7 @@ Antes de inicializar ou commitar: conferir `.git`, o estado dos arquivos, `.giti
 
 Não criar remoto e não fazer push sem aprovação. O remoto público é útil para a Vercel, para a URL do repositório exigida no e-mail do desafio e para o histórico. A Vercel CLI também publica, mas o enunciado pede o link do repositório. Recomendação, ainda sem execução: trocar a senha do Figma antes de qualquer publicação. Este repositório não guarda essa senha.
 
-Preparar a Vercel conferindo o build, a ausência de variável obrigatória, a ausência de caminho local acidental e os fluxos nas duas rotas. A URL só entra no README depois de responder no navegador.
+Preparar a Vercel conferindo o build, a ausência de variável obrigatória, a ausência de caminho local acidental e os fluxos nas duas rotas. A URL só entra no README depois de responder no navegador. Em 2026-12-15 a aplicação publicada respondeu em `https://lacrei-saude-dusky-phi.vercel.app` e o repositório em `https://github.com/denzelws/lacrei-saude`.
 
 ## Relatório da etapa
 
@@ -143,6 +143,5 @@ Ao fechar uma etapa, listar: criados, modificados, fora do escopo, removidos ou 
 - URL oficial de Ajuda e dos links do footer.
 - Nomes e destinos dos ícones sociais.
 - Hex do texto de erro. A mensagem usa a cor de texto `#2D2D2D`.
-- Repetir o Lighthouse na URL pública. O baseline local está na seção Qualidade.
+- Lighthouse na URL pública `https://lacrei-saude-dusky-phi.vercel.app`. O baseline local está na seção Qualidade e não substitui essa medição.
 - Passe manual do leitor de tela, checklist na seção Qualidade. Resultado: pendente.
-- Link público da Vercel e remoto Git. Publicação só depois de aprovação.
