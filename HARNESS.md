@@ -98,8 +98,12 @@ Baseline do Lighthouse em 2026-12-15, build de produção em `http://127.0.0.1:3
 
 | Página | Desktop: acessibilidade | Desktop: performance | Mobile: acessibilidade | Mobile: performance |
 |---|---:|---:|---:|---:|
-| Home | 100 | 100 | 100 | 98 |
-| Detalhe | 100 | 100 | 100 | 95 |
+| Home | 100 | 100 | 100 | 95 |
+| Escuta inicial | 100 | 100 | 100 | 98 |
+| Acompanhamento | 100 | 100 | 100 | 97 |
+| Orientação | 100 | 100 | 100 | 96 |
+
+A rodada anterior permanece em `docs/evidence/lighthouse/`. A matriz acima está em `docs/evidence/lighthouse/complete/`.
 
 Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repetir a medição depois de mudança relevante e registrar regressão. Não declarar o deploy medido enquanto a URL pública não existir.
 

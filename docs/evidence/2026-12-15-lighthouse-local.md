@@ -16,3 +16,16 @@ A medição anterior, no mesmo dia e antes deste conteúdo, tinha Home mobile 99
 Relatórios: `docs/evidence/lighthouse/home-desktop.json`, `home-mobile.json`, `detail-desktop.json`, `detail-mobile.json`, `acompanhamento-desktop.json`, `orientacao-mobile.json`.
 
 O passe com leitor de tela permanece pendente. Esta medição não o substitui.
+
+## Matriz completa
+
+Terceira medição, no mesmo endereço, depois do ajuste de foco. Os JSON anteriores permanecem na pasta `docs/evidence/lighthouse/`. Esta rodada está em `docs/evidence/lighthouse/complete/`.
+
+| Página | Desktop: acessibilidade | Desktop: performance | Mobile: acessibilidade | Mobile: performance |
+|---|---:|---:|---:|---:|
+| Home | 100 | 100 | 100 | 95 |
+| Escuta inicial | 100 | 100 | 100 | 98 |
+| Acompanhamento | 100 | 100 | 100 | 97 |
+| Orientação | 100 | 100 | 100 | 96 |
+
+Todas as notas ficam acima de 90 em acessibilidade e de 80 em performance. A variação do mobile em relação à medição anterior continua no Largest Contentful Paint da rede simulada.
