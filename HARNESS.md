@@ -37,7 +37,7 @@ Teste automatizado não substitui o fluxo no browser: busca, abertura do item, v
 | Três componentes testados | Header, footer, busca | `npm run test` |
 | Sem backend e sem dado pessoal | Ausência de `app/api` | Revisão do diff |
 
-O Lighthouse local desta data está na seção Qualidade. O deploy público responde em `https://lacrei-saude-dusky-phi.vercel.app`. O Lighthouse dessa URL e o passe com leitor de tela continuam pendentes. Nota automática não substitui o passe manual.
+O Lighthouse local e o da URL pública estão na seção Qualidade. O passe com leitor de tela continua pendente. Nota automática não substitui o passe manual.
 
 ## Autonomia
 
@@ -105,7 +105,18 @@ Baseline do Lighthouse em 2026-12-15, build de produção em `http://127.0.0.1:3
 
 A rodada anterior permanece em `docs/evidence/lighthouse/`. A matriz acima está em `docs/evidence/lighthouse/complete/`.
 
-Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repetir a medição depois de mudança relevante e registrar regressão. A URL pública existe; a medição do Lighthouse nela ainda não foi feita.
+Medição na URL pública `https://lacrei-saude-dusky-phi.vercel.app`, no mesmo dia. Os JSON estão em `docs/evidence/lighthouse/public/`. O resumo está em `docs/evidence/2026-12-15-lighthouse-public.md`.
+
+| Página | Desktop: acessibilidade | Desktop: performance | Mobile: acessibilidade | Mobile: performance |
+|---|---:|---:|---:|---:|
+| Home | 100 | 100 | 100 | 96 |
+| Escuta inicial | 100 | 100 | 100 | 99 |
+| Acompanhamento | 100 | 100 | 100 | 97 |
+| Orientação | 100 | 100 | 100 | 99 |
+
+Acessibilidade permanece 100. A performance mobile fica 1, 1, 0 e 3 pontos acima do baseline local. Nenhuma categoria desce. A diferença continua no Largest Contentful Paint da rede simulada.
+
+Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repetir a medição depois de mudança relevante e registrar regressão.
 
 ### Leitor de tela
 
@@ -143,5 +154,4 @@ Ao fechar uma etapa, listar: criados, modificados, fora do escopo, removidos ou 
 - URL oficial de Ajuda e dos links do footer.
 - Nomes e destinos dos ícones sociais.
 - Hex do texto de erro. A mensagem usa a cor de texto `#2D2D2D`.
-- Lighthouse na URL pública `https://lacrei-saude-dusky-phi.vercel.app`. O baseline local está na seção Qualidade e não substitui essa medição.
 - Passe manual do leitor de tela, checklist na seção Qualidade. Resultado: pendente.
