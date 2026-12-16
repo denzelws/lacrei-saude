@@ -73,6 +73,7 @@ Pede aprovação humana quando a mudança:
 18. **Sincronização documental.** Pedida em 2026-12-15. O brief passou a v0.7 e registra as decisões 1 a 4 e 16. Não muda comportamento, modelo nem rotas. O placeholder e o texto de apoio da Home continuam tarefa separada.
 19. **Comunicação da Home.** Pedida em 2026-12-15, aplicada depois da decisão 18. O placeholder desktop é “O que você procura? Ex.: escuta ou orientação”. O mobile é “Ex.: escuta ou orientação”. O apoio apresenta as modalidades de atendimento. A busca, os três registros e o modelo não mudam.
 20. **Conteúdo do detalhe.** Pedido em 2026-12-15. O contrato da listagem permanece `id`, `title` e `summary`. O texto longo fica em `lib/atendimento-detail-content.ts`, separado por id, e não entra na busca nem nos handlers. As três páginas compartilham a mesma composição. O texto é demonstrativo: não afirma procedimento, profissional, prazo, preço, elegibilidade nem resultado.
+21. **Foco após salto e navegação.** Pedido em 2026-12-15. “Ir para o conteúdo” leva o foco ao `h1` de `#conteudo`. Uma navegação de cliente seguinte também leva o foco ao `h1` dessa rota. A carga inicial da página não move o foco. A busca com resultados continua em `aria-live`. Busca em branco, sem resultado e erro usam um único `role="status"`, incluindo o título da mensagem. A sugestão “Nenhum resultado” permanece status. A página de id inexistente não vira região viva.
 
 ## Auditoria integral
 
@@ -106,10 +107,12 @@ Referência do desafio: acessibilidade mínima 90, performance mínima 80. Repet
 
 Pendente. Ferramenta: NVDA ou VoiceOver. O Lighthouse e os testes automatizados não fecham este item.
 
-1. Home: título, texto de apoio, campo de busca, botão Pesquisar e uma sugestão.
-2. Abrir um resultado e ouvir título, resumo e o link do item.
-3. Detalhe de uma modalidade: identificação, título, uma seção própria e Voltar ao início.
-4. Endereço de atendimento inexistente: a mensagem e Voltar ao início.
+1. Home inicial: título, texto de apoio, campo de busca e botão Pesquisar. “Ir para o conteúdo” deve levar a leitura ao título.
+2. Home com resultados: pesquisar “escuta” e ouvir o anúncio de “Resultados” e “Escuta inicial”.
+3. Busca sem resultados: pesquisar “plantao” e ouvir “Nenhum atendimento encontrado”.
+4. Navegação para um detalhe: abrir o resultado e observar se a leitura começa no título da modalidade.
+5. Detalhe: identificação, título, uma seção própria e Voltar ao início.
+6. Atendimento inexistente: a mensagem e Voltar ao início.
 
 Resultado: pendente, até uma pessoa executar a lista.
 

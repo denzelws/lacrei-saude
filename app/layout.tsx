@@ -1,4 +1,6 @@
 import { GlobalStyles, Main, Shell } from "@/components/global-styles"
+import { RouteFocus } from "@/components/route-focus"
+import { SkipLink } from "@/components/skip-link"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import StyledComponentsRegistry from "@/components/styled-components-registry"
@@ -27,11 +29,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <StyledComponentsRegistry>
           <GlobalStyles />
           <Shell>
-            <a className="skip-link" href="#conteudo">
-              Ir para o conteúdo
-            </a>
+            <SkipLink />
             <SiteHeader />
-            <Main id="conteudo">{children}</Main>
+            <RouteFocus />
+            <Main id="conteudo" tabIndex={-1}>
+              {children}
+            </Main>
             <SiteFooter />
           </Shell>
         </StyledComponentsRegistry>

@@ -575,25 +575,21 @@ export function HomeHero() {
       </Layout>
       <Inset>
         {status === "blank" ? (
-          <Results>
+          <Results role="status">
             <EmptyTitle>Digite um termo para buscar</EmptyTitle>
-            <EmptyCopy role="status">Você continua nesta página.</EmptyCopy>
+            <EmptyCopy>Você continua nesta página.</EmptyCopy>
           </Results>
         ) : null}
         {status === "empty" ? (
-          <Results>
+          <Results role="status">
             <EmptyTitle>Nenhum atendimento encontrado</EmptyTitle>
-            <EmptyCopy role="status">
-              Não há resultados para essa busca. Você continua nesta página.
-            </EmptyCopy>
+            <EmptyCopy>Não há resultados para essa busca. Você continua nesta página.</EmptyCopy>
           </Results>
         ) : null}
         {status === "error" ? (
-          <Results>
+          <Results role="status">
             <EmptyTitle>Não foi possível buscar</EmptyTitle>
-            <EmptyCopy role="status">
-              A busca não foi concluída. Você continua nesta página.
-            </EmptyCopy>
+            <EmptyCopy>A busca não foi concluída. Você continua nesta página.</EmptyCopy>
           </Results>
         ) : null}
         {status === "results" ? (

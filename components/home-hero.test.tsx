@@ -56,6 +56,7 @@ describe("HomeHero", () => {
     await user.click(screen.getByRole("button", { name: "Pesquisar" }))
 
     expect(screen.getByRole("heading", { name: "Digite um termo para buscar" })).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveTextContent("Digite um termo para buscar")
     expect(screen.queryByRole("heading", { name: "Resultados" })).not.toBeInTheDocument()
   })
 
@@ -67,6 +68,7 @@ describe("HomeHero", () => {
     await user.click(screen.getByRole("button", { name: "Pesquisar" }))
 
     expect(await screen.findByRole("heading", { name: "Nenhum atendimento encontrado" })).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveTextContent("Nenhum atendimento encontrado")
   })
 
   it("offers a suggestion that opens the atendimento", async () => {
